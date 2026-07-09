@@ -43,7 +43,7 @@ def get_imt_blocks(lines, number, textname, glottocode):
                 else:
                     print(f"Line {i} does not have \\glt where expected")
                     raise
-            orthographic = tex2unicode(lines[i-1].replace('\\textit','').replace('\\\\','').strip()[1:-1])
+            orthographic = tex2unicode(lines[i-1].replace('\\textit','').replace('\\\\','').strip())
             morphemic = tex2unicode(lines[i].replace('\\gll','').strip()[:-2])
             gloss = uppercase_textsc(lines[i+1].strip()[:-2].replace('\\_','_'))
             translation = tex2unicode(lines[i+2].replace('\\glt','').strip()[1:-1])
